@@ -102,11 +102,11 @@ function paginate(records, req, res) {
 }
 
 // ---------- Routes ----------
-app.get("/api/hackerrank", (req, res) => 
+app.get("/api/hackerrank/v1", (req, res) => 
 {
    paginate(data1.data, req, res);
 });
-app.get("/api/hackerrank", (req, res) => 
+app.get("/api/hackerrank/v2", (req, res) => 
 {
    paginate(data2.data, req, res);
 });
