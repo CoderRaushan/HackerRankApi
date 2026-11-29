@@ -79,9 +79,37 @@ const data2 = {
   ],
 };
 
+function paginate(records, req, res) {
+    const page = Number(req.query.page) || 1;
+    const per_page = 5;
+
+    const total = records.length;
+    const total_pages = Math.ceil(total / per_page);
+
+    // Calculate which records to return
+    const start = (page - 1) * per_page;
+    const end = start + per_page;
+
+    const data = records.slice(start, end);
+
+    res.json({
+        page,
+        per_page,
+        total,
+        total_pages,
+        data
+    });
+}
+
 // ---------- Routes ----------
-app.get("/api/hackerrank/1", (req, res) => res.json(data1));
-app.get("/api/hackerrank/2", (req, res) => res.json(data2));
+app.get("/api/hackerrank", (req, res) => 
+{
+   paginate(data1.data, req, res);
+});
+app.get("/api/hackerrank", (req, res) => 
+{
+   paginate(data2.data, req, res);
+});
 
 // Unknown route
 app.use((req, res) => res.status(404).json({ error: "Route not found" }));
